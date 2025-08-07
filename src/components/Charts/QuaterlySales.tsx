@@ -1,14 +1,9 @@
 "use client"
 
-import React, { createContext } from 'react';
+import React from 'react';
 import {
-  LineChart,
-  Line,
   XAxis,
-  YAxis,
-  CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer
 } from 'recharts';
 import {
@@ -17,6 +12,7 @@ import {
   LabelList,
 } from 'recharts';
 import { chartsData } from '../../data/chartsData'
+import { getQuarterlySales } from '@/utils/getQuaterlySales';
 
 // ---------- Types ----------
 type SalesEntry = {
@@ -61,12 +57,7 @@ const getChartData = (users: User[]): ChartDataPoint[] => {
 const MultiUserSalesChart: React.FC = () => {
   const chartData = getChartData(chartsData);
 
-  const quarterlyData = [
-    { name: 'Q1', sales: 50000 },
-    { name: 'Q2', sales: 60000 },
-    { name: 'Q3', sales: 70000 },
-    { name: 'Q4', sales: 70000 },
-  ];
+  const quarterlyData = getQuarterlySales();
 
   return (
     <div className="w-full">
