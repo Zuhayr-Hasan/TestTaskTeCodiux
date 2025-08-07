@@ -1,3 +1,5 @@
+"use client"
+
 import React from 'react';
 import {
   LineChart,
@@ -30,52 +32,6 @@ type ChartDataPoint = {
   month: string;
   [userName: string]: string | number;
 };
-
-// ---------- Dummy data (replace with your API data) ----------
-// const users: User[] = [
-//   {
-//     name: 'John Doe',
-//     contact: '+1-202-555-0123',
-//     lastInteraction: '2025-05-20',
-//     status: 'active',
-//     region: 'north',
-//     salesPerMonth: [
-//       { month: 'January', sales: 2500 },
-//       { month: 'February', sales: 2400 },
-//       { month: 'March', sales: 2300 },
-//       { month: 'April', sales: 2600 },
-//       { month: 'May', sales: 2700 },
-//       { month: 'June', sales: 2800 },
-//       { month: 'July', sales: 2900 },
-//       { month: 'August', sales: 3000 },
-//       { month: 'September', sales: 3100 },
-//       { month: 'October', sales: 3200 },
-//       { month: 'November', sales: 3300 },
-//       { month: 'December', sales: 3400 },
-//     ],
-//   },
-//   {
-//     name: 'Jane Smith',
-//     contact: '+1-202-555-0189',
-//     lastInteraction: '2025-04-15',
-//     status: 'inactive',
-//     region: 'south',
-//     salesPerMonth: [
-//       { month: 'January', sales: 400 },
-//       { month: 'February', sales: 450 },
-//       { month: 'March', sales: 500 },
-//       { month: 'April', sales: 600 },
-//       { month: 'May', sales: 550 },
-//       { month: 'June', sales: 580 },
-//       { month: 'July', sales: 620 },
-//       { month: 'August', sales: 640 },
-//       { month: 'September', sales: 700 },
-//       { month: 'October', sales: 720 },
-//       { month: 'November', sales: 750 },
-//       { month: 'December', sales: 800 },
-//     ],
-//   },
-// ];
 
 // ---------- Transform Function ----------
 const getChartData = (users: User[]): ChartDataPoint[] => {

@@ -2,6 +2,7 @@ import React from 'react'
 import QuaterlySales from '../../../components/Charts/QuaterlySales'
 import CustomerDistribution from '../../../components/Charts/CustomerDistribution'
 import { chartsData } from '../../../../src/data/chartsData';
+import { getLastQuarterSales } from '@/utils/getLastQuarterSales';
 
 const SalesPerformance: React.FC = () => {
   return (
@@ -10,7 +11,7 @@ const SalesPerformance: React.FC = () => {
 
       <div>
         <p>Quartely Sales</p>
-        <p>$ 250,000</p>
+        <p>$ ${getLastQuarterSales(chartsData)}</p>
         <p>Last Quarter <span>+15%</span></p>
         <div>
           <QuaterlySales />
