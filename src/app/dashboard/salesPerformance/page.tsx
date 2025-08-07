@@ -15,7 +15,7 @@ const SalesPerformance: React.FC = () => {
           <p className="font-semibold text-[14px]">Quarterly Sales</p>
           <p className="text-3xl font-bold mt-2">${getLastQuarterSales(chartsData)}</p>
           <p className="mt-3 text-sm text-gray-500">
-            Last Quarter <span className="text-green-500">+15%</span>
+            Last Quarter <span className="text-green-800">+15%</span>
           </p>
           <div className="mt-4">
             <QuaterlySales />
@@ -27,7 +27,7 @@ const SalesPerformance: React.FC = () => {
           <p className="font-semibold text-[14px]">Customer Distribution by Region</p>
           <p className="text-3xl font-bold mt-2">1000 Customers</p>
           <p className="mt-3 text-sm text-gray-500">
-            Current <span className="text-green-500">+5%</span>
+            Current <span className="text-green-800">+5%</span>
           </p>
           <div className="mt-4">
             <CustomerDistribution data={chartsData} />

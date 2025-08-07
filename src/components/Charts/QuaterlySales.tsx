@@ -11,6 +11,11 @@ import {
   Legend,
   ResponsiveContainer
 } from 'recharts';
+import {
+  BarChart,
+  Bar,
+  LabelList,
+} from 'recharts';
 import { chartsData } from '../../data/chartsData'
 
 // ---------- Types ----------
@@ -56,27 +61,28 @@ const getChartData = (users: User[]): ChartDataPoint[] => {
 const MultiUserSalesChart: React.FC = () => {
   const chartData = getChartData(chartsData);
 
-  return (
-    <div className="w-full h-[400px]">
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="month" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
+  const quarterlyData = [
+    { name: 'Q1', sales: 50000 },
+    { name: 'Q2', sales: 60000 },
+    { name: 'Q3', sales: 70000 },
+    { name: 'Q4', sales: 70000 },
+  ];
 
-          {chartsData.map((user, index) => (
-            <Line
-              key={user.name}
-              type="monotone"
-              dataKey={user.name}
-              stroke={`hsl(${(index * 60) % 360}, 70%, 50%)`}
-              strokeWidth={2}
-              dot={false}
-            />
-          ))}
-        </LineChart>
+  return (
+    <div className="w-full">
+      <ResponsiveContainer width="40%" height={150}>
+        <BarChart data={quarterlyData} barCategoryGap={30}>
+          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#4B5563', fontSize: 12 }} />
+          <Tooltip cursor={{ fill: 'transparent' }} />
+          <Bar
+            dataKey="sales"
+            fill="#eee" // light gray
+            barSize={20}
+            radius={[4, 4, 0, 0]}
+          >
+            <LabelList dataKey="sales" position="top" content={() => null} />
+          </Bar>
+        </BarChart>
       </ResponsiveContainer>
     </div>
   );

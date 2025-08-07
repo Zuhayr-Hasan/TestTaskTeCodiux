@@ -31,6 +31,13 @@ interface Props {
   data: User[];
 }
 
+const regionData = [
+  { region: 'North', totalSales: 200 },
+  { region: 'South', totalSales: 400 },
+  { region: 'East', totalSales: 800 },
+  { region: 'West', totalSales: 300 },
+];
+
 const RegionSalesBarChart: React.FC<Props> = ({ data }) => {
   // Calculate total sales by region
   const salesByRegion: Record<string, number> = {};
@@ -51,21 +58,30 @@ const RegionSalesBarChart: React.FC<Props> = ({ data }) => {
   }));
 
   return (
-    <div style={{ width: '100%', height: 400 }}>
+    <div style={{ width: '100%', height: 200 }}>
       {/* <h3 className="text-lg font-semibold mb-4">Total Sales by Region</h3> */}
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height={200}>
         <BarChart
-          data={chartsData}
           layout="vertical"
-          margin={{ top: 20, right: 30, left: 80, bottom: 20 }}
+          data={regionData}
+          margin={{ top: 10, right: 30, left: 30, bottom: 10 }}
+          barCategoryGap={20}
         >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis type="number" />
-          <YAxis dataKey="region" type="category" />
-          <Tooltip />
-          <Bar dataKey="totalSales" fill="#8884d8">
-            <LabelList dataKey="totalSales" position="right" />
-          </Bar>
+          <YAxis dataKey="region" type="category" tick={{ fill: '#1F2937', fontSize: 14, fontWeight: 500 }} axisLine={false} tickLine={false} />
+          <XAxis type="number" hide />
+          <Tooltip cursor={false} />
+          <Bar
+            dataKey="totalSales"
+            fill="#E5E7EB"
+            barSize={20}
+            radius={[0, 2, 2, 0]}
+          />
+          <Bar
+            dataKey="totalSales"
+            fill="#eee"
+            barSize={20}
+            radius={[0, 2, 2, 0]}
+          />
         </BarChart>
       </ResponsiveContainer>
     </div>
