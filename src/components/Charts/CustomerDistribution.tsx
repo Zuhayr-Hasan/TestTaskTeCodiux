@@ -52,7 +52,7 @@ const RegionSalesBarChart: React.FC<Props> = ({ data }) => {
 
   return (
     <div style={{ width: '100%', height: 400 }}>
-      <h3 className="text-lg font-semibold mb-4">Total Sales by Region</h3>
+      {/* <h3 className="text-lg font-semibold mb-4">Total Sales by Region</h3> */}
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={chartsData}
