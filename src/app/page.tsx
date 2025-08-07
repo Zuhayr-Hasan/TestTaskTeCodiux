@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Header from "../app/components/Header/index"
+import Header from "../components/Header/index"
 import Dashbord from "./dashboard/page"
 
 export default function Home() {

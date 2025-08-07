@@ -1,7 +1,7 @@
 import React from 'react'
-import QuaterlySales from '../../components/Charts/QuaterlySales'
-import CustomerDistribution from '../../components/Charts/CustomerDistribution'
-import { chartsData } from '@/app/data/chartsData';
+import QuaterlySales from '../../../components/Charts/QuaterlySales'
+import CustomerDistribution from '../../../components/Charts/CustomerDistribution'
+import { chartsData } from '../../../../src/data/chartsData';
 
 const SalesPerformance: React.FC = () => {
   return (
