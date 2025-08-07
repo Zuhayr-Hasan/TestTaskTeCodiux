@@ -3,7 +3,7 @@ import { Search, Bell } from 'lucide-react'
 
 function Index() {
     return (
-        <div className="flex justify-between items-center p-4 bg-white shadow-md">
+        <div className="flex justify-between items-center p-4 bg-white shadow-md px-12">
             {/* Left Side */}
             <h2 className="text-xl font-semibold">Test Task</h2>
 
@@ -20,7 +20,9 @@ function Index() {
                 </div>
 
                 {/* Bell Icon */}
-                <Bell className="text-gray-600" />
+                <div className="bg-[#eee] p-3 rounded-[50vh]">
+                <Bell className="text-gray-600" size={18} />
+                </div>
             </div>
         </div>
     )

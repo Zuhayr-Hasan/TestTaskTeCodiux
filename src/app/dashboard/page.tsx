@@ -4,9 +4,9 @@ import CustomerOverview from './customerOverview/page'
 
 function layout() {
   return (
-    <div>
-      <h1 className="font-bold text-[50px]">Dashboard</h1>
-      <p>Overview of your sales performance.</p>
+    <div className="mx-[150px] mt-10">
+      <h1 className="font-bold text-[28px]">Dashboard</h1>
+      <p className="text-[14px] text-[#333]">Overview of your sales performance.</p>
       <SalesPerformance />
       <CustomerOverview />
     </div>
