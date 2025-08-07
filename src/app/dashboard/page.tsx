@@ -1,6 +1,6 @@
 import React from 'react'
-import SalesPerformance from './SalesPerformance'
-import CustomerOverview from './CustomerOverview'
+import SalesPerformance from './salesPerformance/page'
+import CustomerOverview from './customerOverview/page'
 
 function layout() {
   return (
